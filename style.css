@@ -1,0 +1,174 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    --primary-color: #8ECAE6;
+    --accent-color: #FFB703;
+    --text-dark: #2c3e50;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Varela Round', sans-serif;
+    background: #e0eafc; /* fallback */
+    background: -webkit-linear-gradient(to right, #cfdef3, #e0eafc); 
+    background: linear-gradient(to right, #cfdef3, #e0eafc);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* 主卡片樣式 */
+.main-card {
+    background: var(--card-bg);
+    width: 380px;
+    padding: 25px;
+    border-radius: 30px;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 2px solid #fff;
+    transition: transform 0.3s;
+}
+
+.main-card:hover {
+    transform: translateY(-5px);
+}
+
+/* 狀態列 */
+.status-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+.wifi-icon { margin-left: auto; font-size: 0.8rem; color: #aaa; }
+
+/* 吉祥物動畫 */
+.mascot-container {
+    height: 160px;
+    margin-bottom: 10px;
+}
+
+.mascot {
+    height: 100%;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* 眨眼動畫 */
+.eye {
+    animation: blink 4s infinite;
+    transform-origin: center;
+}
+
+@keyframes blink {
+    0%, 96%, 100% { transform: scaleY(1); }
+    98% { transform: scaleY(0.1); }
+}
+
+/* 對話氣泡 */
+.speech-bubble {
+    background: #fff;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0 10px 10px;
+    border-style: solid;
+    border-color: #fff transparent;
+    display: block;
+    width: 0;
+}
+
+#output-text {
+    margin: 0;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* 程式碼區塊 */
+.code-display {
+    background: #282c34;
+    color: #abb2bf;
+    padding: 10px;
+    border-radius: 8px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    text-align: left;
+    overflow-x: auto;
+}
+
+/* 控制項 */
+.control-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+label {
+    display: block;
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 5px;
+    padding-left: 5px;
+}
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    background: #f9f9f9;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    flex: 1;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.btn:active { transform: scale(0.98); }
+
+.primary {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 10px rgba(142, 202, 230, 0.4);
+}
+
+.secondary {
+    background: #f0f0f0;
+    color: #666;
+}
